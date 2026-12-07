@@ -35,8 +35,19 @@ st.markdown(
     html, body, [class*="css"], .stMarkdown, textarea, button {
         font-family: 'Tajawal', sans-serif !important;
     }
-    #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
+    #MainMenu, footer, [data-testid="stDecoration"],
+    [data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"] {
+        display: none !important;
+    }
     header[data-testid="stHeader"] { background: transparent; }
+    /* Keep the "open sidebar" button visible after the sidebar is collapsed */
+    [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {
+        display: flex !important; visibility: visible !important;
+    }
+    [data-testid="stExpandSidebarButton"] button, [data-testid="stSidebarCollapsedControl"] button {
+        background: var(--espresso) !important; color: #fff !important; border-radius: 12px !important;
+    }
+    [data-testid="stExpandSidebarButton"] *, [data-testid="stSidebarCollapsedControl"] * { color: #fff !important; }
     [data-testid="stAppViewContainer"] { background: var(--cream); }
     [data-testid="stMain"] .block-container { max-width: 820px; padding-top: 1.2rem; }
 
